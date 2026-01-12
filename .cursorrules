@@ -1,0 +1,15 @@
+# Lenga Project Rules: Minimalist & Modular
+
+- **File Size Guard:** No single file should exceed 100 lines of code. If it does, refactor logic into a sub-module.
+- **Component Anatomy:** - Components must be "Single Responsibility" only.
+  - Export each component as a named export.
+  - Logic (Hooks), Types, and Styles must be in separate files within the component folder.
+- **Next.js Route Structure:**
+  - Keep `page.tsx` files under 30 lines. They should only "compose" widgets.
+  - Move data fetching and complex business logic to `@/features/[feature]/services`.
+- **Styling Policy:**
+  - Use Tailwind CSS exclusively. 
+  - Employ a "Canva-like" palette: Whites, light grays, and soft pastels.
+  - Primary Font: 'League Spartan' or 'Montserrat' (Sans-serif, clean).
+- **Modularity:** - Favor `@/components/ui` for primitives.
+  - Favor `@/features/[feature]` for domain-specific logic.
