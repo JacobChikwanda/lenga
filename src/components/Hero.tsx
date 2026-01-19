@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export const Hero = () => {
+  const router = useRouter();
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
       {/* Mesh Gradient Background */}
@@ -82,7 +84,10 @@ export const Hero = () => {
         </div>
         
         {/* CTA Button */}
-        <button className="mt-6 sm:mt-8 md:mt-12 px-6 sm:px-8 md:px-12 py-3 sm:py-3.5 md:py-4 bg-primary text-white rounded-full text-base sm:text-lg font-semibold shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 w-full sm:w-auto">
+        <button 
+          onClick={() => router.push("/dashboard")}
+          className="mt-6 sm:mt-8 md:mt-12 px-6 sm:px-8 md:px-12 py-3 sm:py-3.5 md:py-4 bg-primary text-white rounded-full text-base sm:text-lg font-semibold shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 w-full sm:w-auto"
+        >
           Start Creating
         </button>
       </div>

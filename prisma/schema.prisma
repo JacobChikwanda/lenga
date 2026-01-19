@@ -9,3 +9,78 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model Project {
+  id                String             @id @default(uuid())
+  name              String
+  description       String?
+  
+  // Project-level design settings (Fonts, Platforms, Colors, etc.)
+  metadata          Json?       
+  
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  
+  assets            Asset[]
+  generationLogs    GenerationLog[]
+  thoughtSignatures ThoughtSignature[]
+}
+
+model Asset {
+  id           String        @id @default(uuid())
+  projectId    String
+  project      Project       @relation(fields: [projectId], references: [id])
+  
+  parentId     String?
+  parent       Asset?        @relation("Derivations", fields: [parentId], references: [id])
+  derivations  Asset[]       @relation("Derivations")
+
+  filePath     String
+  assetType    String        // e.g., 'ORIGINAL', 'NO_BG'
+  width        Int
+  height       Int
+  mimeType     String
+  metadata     Json?  
+  
+  placeholders Placeholder[]
+  createdAt    DateTime      @default(now())
+}
+
+model Placeholder {
+  id           String   @id @default(uuid())
+  assetId      String
+  asset        Asset    @relation(fields: [assetId], references: [id])
+  x            Float    
+  y            Float    
+  targetWidth  Float
+  targetHeight Float
+  zIndex       Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model ThoughtSignature {
+  id             String          @id @default(uuid())
+  projectId      String
+  project        Project         @relation(fields: [projectId], references: [id])
+  logicName      String          
+  mathParams     Json            
+  intent         String          
+  constraints    String?         
+  generationLogs GenerationLog[]
+  createdAt      DateTime        @default(now())
+}
+
+model GenerationLog {
+  id                 String           @id @default(uuid())
+  projectId          String
+  project            Project          @relation(fields: [projectId], references: [id])
+  thoughtSignatureId String?
+  thoughtSignature   ThoughtSignature? @relation(fields: [thoughtSignatureId], references: [id])
+  modelName          String
+  promptText         String
+  inputAssets        Json?            
+  outputPath         String?
+  status             String           @default("PENDING")
+  latencyMs          Int?
+  createdAt          DateTime         @default(now())
+}

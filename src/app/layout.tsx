@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { League_Spartan, Montserrat } from "next/font/google";
+import { Toaster } from "sonner";
+import { ReactQueryProvider } from "@/lib/react-query";
+import {
+  leagueSpartan,
+  montserrat,
+  playfairDisplay,
+  lato,
+  poppins,
+  openSans,
+  inter,
+  oswald,
+  roboto,
+  raleway,
+  nunito,
+  sourceSansPro,
+} from "@/features/studio/lib/fonts";
 import "./globals.css";
-
-const leagueSpartan = League_Spartan({
-  subsets: ["latin"],
-  weight: ["700", "800", "900"], // Force heavy weights for the Canva look
-  variable: "--font-league",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"], // Clean body weights
-  variable: "--font-montserrat",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Lenga AI | Design on Autopilot",
@@ -32,9 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${leagueSpartan.variable} ${montserrat.variable} font-sans antialiased bg-background text-text`}
+        className={`${leagueSpartan.variable} ${montserrat.variable} ${playfairDisplay.variable} ${lato.variable} ${poppins.variable} ${openSans.variable} ${inter.variable} ${oswald.variable} ${roboto.variable} ${raleway.variable} ${nunito.variable} ${sourceSansPro.variable} font-sans antialiased bg-background text-text`}
       >
-        {children}
+        <ReactQueryProvider>
+          {children}
+          <Toaster position="top-center" richColors />
+        </ReactQueryProvider>
       </body>
     </html>
   );

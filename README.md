@@ -1,36 +1,215 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lenga - Design Project Management
 
-## Getting Started
+**YOUR VISION. ORGANIZED.**
 
-First, run the development server:
+Lenga is a design project management platform that helps you organize your reference images, manage project metadata, and structure your design workflow.
 
+## 🚀 Features
+
+### Core Capabilities
+- **Smart Asset Management**: Upload and organize reference images with detailed metadata
+- **Flexible Project Types**: Support for Social Media, Print, Custom, and Product designs
+- **Platform-Specific Optimization**: Pre-configured dimensions and settings for popular platforms (TikTok, Instagram, LinkedIn, etc.)
+- **Font Pairing System**: Choose from curated font combinations with personality tags
+- **Project Management**: Create, duplicate, and manage multiple design projects
+
+### Advanced Features
+- **Asset Metadata**: Add labels and insights to each reference image (e.g., "This food item costs $30.00")
+- **Role-Based Assets**: Categorize images as Style, Subject, Layout, or Extract & Use
+- **Dimension Control**: Specify exact dimensions or use platform presets
+- **Auto-Save**: Automatic progress saving as you configure your project
+
+## 📋 Prerequisites
+
+- **Node.js** 18+ and **pnpm** (or npm/yarn)
+- **SQLite** (included with Prisma)
+
+## 🛠️ Installation
+
+### 1. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd lenga
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+```bash
+pnpm install
+# or
+npm install
+# or
+yarn install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Set Up Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file in the root directory:
 
-## Learn More
+```env
+# Database URL (Required)
+DATABASE_URL="file:./dev.db"
 
-To learn more about Next.js, take a look at the following resources:
+# Optional: App URL for production
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Set Up Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Generate Prisma Client
+pnpm prisma generate
 
-## Deploy on Vercel
+# Run migrations
+pnpm prisma migrate dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 5. Start Development Server
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev
+# or
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 🏗️ Project Structure
+
+```
+lenga/
+├── prisma/
+│   ├── schema.prisma          # Database schema
+│   └── migrations/            # Database migrations
+├── src/
+│   ├── app/                   # Next.js app router
+│   │   ├── api/              # API routes
+│   │   │   ├── projects/     # Project CRUD operations
+│   │   │   └── assets/       # Asset upload/delete
+│   │   ├── dashboard/        # Dashboard pages
+│   │   └── studio/           # Studio workspace
+│   ├── features/
+│   │   ├── dashboard/        # Dashboard components & hooks
+│   │   └── studio/            # Studio components & logic
+│   ├── components/            # Shared UI components
+│   └── lib/                   # Utilities
+├── uploads/                   # Uploaded images storage
+└── public/                    # Static assets
+```
+
+## 🎨 Technology Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Database**: SQLite with Prisma ORM
+- **State Management**: Zustand
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI, Framer Motion
+- **Data Fetching**: TanStack Query (React Query)
+
+## 📚 Key Concepts
+
+### Projects
+A project represents a design task. Each project contains:
+- Metadata (category, platform, dimensions, fonts)
+- Reference assets (images with roles and metadata)
+
+### Asset Roles
+Reference images can be assigned one of four roles:
+- **Style** 🎨: Color palette, visual style, typography
+- **Subject** 🎯: Main content or focal point
+- **Layout** 📐: Composition and arrangement
+- **Extract & Use** ✂️: Direct pixel extraction
+
+### Asset Metadata
+Each asset can have:
+- **Label**: A name/identifier (e.g., "Premium Burger")
+- **Insight**: Detailed context (e.g., "This food item costs $30.00")
+- **Role**: How the image should be used (Style, Subject, Layout, or Extract & Use)
+
+This metadata helps organize and categorize your reference images for better project management.
+
+## 🔧 Configuration
+
+### Supported Platforms
+
+**Social Media:**
+- TikTok (1080×1920)
+- Instagram (1080×1080, 1080×1350)
+- LinkedIn (1200×627)
+- Twitter/X (1200×675)
+- Facebook (1200×630)
+
+**Print:**
+- A4 (2480×3508)
+- Letter (2550×3300)
+- Business Card (1050×600)
+- Poster (2400×3600)
+
+**Custom:**
+- Any dimensions you specify
+
+### Font Personalities
+- Bold & Clean
+- Elegant & Creative
+- Modern & Minimal
+- Playful & Fun
+- Professional & Trustworthy
+
+## 🚀 Deployment
+
+### Build for Production
+
+```bash
+pnpm build
+pnpm start
+```
+
+### Environment Variables for Production
+
+Ensure these are set in your production environment:
+- `DATABASE_URL`: Production database path
+- `NEXT_PUBLIC_APP_URL`: Your production URL
+
+### Database Migration
+
+For production, run:
+```bash
+pnpm prisma migrate deploy
+```
+
+## 📖 Usage
+
+See [USAGE_GUIDE.md](./USAGE_GUIDE.md) for detailed step-by-step instructions on using Lenga.
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Database errors**
+- Run `pnpm prisma generate` to regenerate the Prisma client
+- Run `pnpm prisma migrate dev` to apply migrations
+
+**Image upload fails**
+- Check that the `uploads/` directory exists and is writable
+- Verify file size limits (default: 10MB per file)
+
+## 🤝 Contributing
+
+This project follows a modular architecture with strict file size limits:
+- No file should exceed 100 lines
+- Components must be single-responsibility
+- Logic, types, and styles should be separated
+
+## 📄 License
+
+[Add your license here]
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org)
+- UI components from [Radix UI](https://www.radix-ui.com)
+- Animations by [Framer Motion](https://www.framer.com/motion/)
+
+---
+
+**Made with ✨ by the Lenga team**
